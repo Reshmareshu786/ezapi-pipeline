@@ -1,0 +1,165 @@
+image: node:14.14.0-alpine3.12
+before_script:
+  - "echo { > env.test"
+  - 'echo \FILE_UPLOAD_PATH\ = \"$UPLOADS\"  >> .env.test'
+  - 'echo \APIOPS_MODEL_URL\ = \"$URL\"  >> .env.test'
+  - 'echo \REDIRECT_URI\ = \"$RURL\" >>  .env.test'
+  - 'echo \EZAPI_BUCKET\ = \"$BUCKET\"  >> .env.test'
+  - 'echo \DUMP_PATH\ = \"$DUMPS\"  >> .env.test'
+  - 'echo \MONGO_CONNECTION\ = \"$MCONNECTION\" >> .env.test'
+  - 'echo \CLIENT_ID\ = \"$CLIENTID\" >> .env.test'
+  - 'echo \CLIENT_SECRET\ = \"$CLIENTSECRET\"  >> .env.test'
+  - 'echo \MAILGUN_DOMAIN\ = \"$TMAILGUN_DOMAIN\"  >> .env.test'
+  - 'echo \MAILGUN_API_KEY\ = \"$TMAILGUN_API_KEY\" >> .env.test'
+  - 'echo \GOOGLE_APPLICATION_CREDENTIALS\ = \"$GOOGLE_APPLICATION_CREDENTIALS\" >> .env.test'
+  - 'echo \STRIPE_SECRET_KEY\ = \"$STRIPE_SECRET_KEY\" >> .env.test'
+  - 'echo \AI_SERVER_URL\ = \"$TEST_AI_SERVER_URL\" >> .env.test'
+  - 'echo \STRIPE_LIVE_SECRET_KEY\ = \"$STRIPE_LIVE_SECRET_KEY\" >> .env.test'
+  - 'echo \STRIPE_PAYMENT_WEBHOOK\ = \"$TEST_STRIPE_PAYMENT_WEBHOOK\" >> .env.test'
+  - 'echo \FREEPROJECTS_LIMIT\ = \"$T_FREE_PROJECTS\" >> .env.test'
+  - 'echo \MEMBERS_LIMIT\ = \"$T_DEFAULT_MEMBERSLIMIT\" >> .env.test'
+  - 'echo \PUBLISH_LIMIT\ = \"$T_DEFAULT_PUBLISHLIMIT\" >> .env.test'
+  - 'echo \SHAREDINBOX_EMAILID\ = \"$SHAREDINBOX_EMAILID\" >> .env.test'
+  - 'echo \SHAREDINBOX_PASSWORD\ = \"$SHAREDINBOX_PASSWORD\" >> .env.test'
+  - 'echo \O365_SMTP_SERVER\ = \"$O365_SMTP_SERVER\" >> .env.test'
+  - 'echo \O365_SMTP_PORT\ = \"$O365_SMTP_PORT\" >> .env.test'
+  - 'echo \DEPLOYMENT_ENV\ = \"$DEPLOYMENT_ENV_LOWER\" >> .env.test'
+  - 'echo \DATA_GENERATION_URL\ = \"$TEST_DATA_GEN_URL\" >> .env.test'
+  - 'echo \WORKOS_API_KEY\ = \"$TEST_WORKOS_API_KEY\" >> .env.test'
+  - 'echo \WORKOS_CLIENT_ID\ = \"$TEST_WORKOS_CLIENT_ID\" >> .env.test'
+  - 'echo \WORKOS_REDIRECT_URI\ = \"$TEST_WORKOS_REDIRECT_URI\" >> .env.test'
+  - 'echo \ORGANIZATION_ID\ = \"$TEST_CUMWORKOS_ORGANIZATION_ID\" >> .env.test'
+  - 'echo \CODE_GEN_SERVER_URL\ = \"$TEST_CODE_GEN_SERVER_URL\" >> .env.test'
+  - 'echo \AES_ENCRYPTION_KEY\ = \"$LOWER_AES_ENCRYPTION_KEY\" >> .env.test'
+  - 'echo \GITHUB_OAUTH_CLIENT_ID\ = \"$TEST_GITHUB_OAUTH_CLIENT_ID\" >> .env.test'
+  - 'echo \GITHUB_OAUTH_CLIENT_SECRET\ = \"$TEST_GITHUB_OAUTH_CLIENT_SECRET\" >> .env.test'
+  - 'echo \DIRECTORY_LOCATION\ = \"$TEST_GEN_DIRECTORY_LOCATION\" >> .env.test'
+  - 'echo \SOCKET_PORT\ = \"$ALL_SOCKET_PORT\" >> .env.test'
+  - 'echo \OPENAI_API_KEY\ = \"$TEST_OPENAI_API_KEY\" >> .env.test'
+  - "echo } >> env.test"
+  -  cat .env.test
+  - "echo { > env.prod"
+  - 'echo \FILE_UPLOAD_PATH\ = \"$UPLOADS\">> .env.prod'
+  - 'echo \APIOPS_MODEL_URL\ = \"$SURL\" >> .env.prod'
+  - 'echo \REDIRECT_URI\ = \"$SRURL\" >> .env.prod'
+  - 'echo \EZAPI_BUCKET\ = \"$BUCKET\" >> .env.prod'
+  - 'echo \DUMP_PATH\ = \"$DUMPS\" >> .env.prod'
+  - 'echo \MONGO_CONNECTION\ = \"$SMCONNECTION\" >> .env.prod'
+  - 'echo \CLIENT_ID\ = \"$SCLIENTID\" >> .env.prod'
+  - 'echo \CLIENT_SECRET\ = \"$SCLIENTSECRET\" >> .env.prod'
+  - 'echo \MAILGUN_DOMAIN\ = \"$TMAILGUN_DOMAIN\"  >> .env.prod'
+  - 'echo \MAILGUN_API_KEY\ = \"$TMAILGUN_API_KEY\" >> .env.prod'
+  - 'echo \GOOGLE_APPLICATION_CREDENTIALS\ = \"$GOOGLE_APPLICATION_CREDENTIALS\" >> .env.prod'
+  - 'echo \STRIPE_SECRET_KEY\ = \"$STRIPE_LIVE_SECRET_KEY\" >> .env.prod'
+  - 'echo \AI_SERVER_URL\ = \"$STAGE_AI_SERVER_URL\" >> .env.prod'
+  - 'echo \STRIPE_LIVE_SECRET_KEY\ = \"$STRIPE_LIVE_SECRET_KEY\" >> .env.prod'
+  - 'echo \STRIPE_PAYMENT_WEBHOOK\ = \"$STRIPE_PAYMENT_WEBHOOK\" >> .env.prod'
+  - 'echo \FREEPROJECTS_LIMIT\ = \"$P_FREE_PROJECTS\" >> .env.prod'
+  - 'echo \MEMBERS_LIMIT\ = \"$P_DEFAULT_MEMBERSLIMIT\" >> .env.prod'
+  - 'echo \PUBLISH_LIMIT\ = \"$P_DEFAULT_PUBLISHLIMIT\" >> .env.prod'
+  - 'echo \SHAREDINBOX_EMAILID\ = \"$SHAREDINBOX_EMAILID\" >> .env.prod'
+  - 'echo \SHAREDINBOX_PASSWORD\ = \"$SHAREDINBOX_PASSWORD\" >> .env.prod'
+  - 'echo \O365_SMTP_SERVER\ = \"$O365_SMTP_SERVER\" >> .env.prod'
+  - 'echo \O365_SMTP_PORT\ = \"$O365_SMTP_PORT\" >> .env.prod'
+  - 'echo \DEPLOYMENT_ENV\ = \"$DEPLOYMENT_ENV_PROD\" >> .env.prod'
+  - 'echo \DATA_GENERATION_URL\ = \"$PROD_DATA_GEN_URL\" >> .env.prod'
+  - 'echo \WORKOS_API_KEY\ = \"$CNKTO_WORKOS_API_KEY\" >> .env.prod'
+  - 'echo \WORKOS_CLIENT_ID\ = \"$CNKTO_WORKOS_CLIENT_ID\" >> .env.prod'
+  - 'echo \WORKOS_REDIRECT_URI\ = \"$CNKTO_PROD_WORKOS_REDIRECT_URI\" >> .env.prod'
+  - 'echo \ORGANIZATION_ID\ = \"$CNKTO_ORGANIZATION_ID\" >> .env.prod'
+  - 'echo \CODE_GEN_SERVER_URL\ = \"$PROD_CODE_GEN_SERVER_URL\" >> .env.prod'
+  - 'echo \AES_ENCRYPTION_KEY\ = \"$PROD_AES_ENCRYPTION_KEY\" >> .env.prod'
+  - 'echo \GITHUB_OAUTH_CLIENT_ID\ = \"$PROD_GITHUB_OAUTH_CLIENT_ID\" >> .env.prod'
+  - 'echo \GITHUB_OAUTH_CLIENT_SECRET\ = \"$PROD_GITHUB_OAUTH_CLIENT_SECRET\" >> .env.prod'
+  - 'echo \DIRECTORY_LOCATION\ = \"$PROD_GEN_DIRECTORY_LOCATION\" >> .env.prod'
+  - 'echo \SOCKET_PORT\ = \"$ALL_SOCKET_PORT\" >> .env.prod'
+  - 'echo \OPENAI_API_KEY\ = \"$PROD_OPENAI_API_KEY\" >> .env.prod'
+  - "echo } >> env.prod"
+  -  cat .env.prod
+  - "echo { > env.stage"
+  - 'echo \FILE_UPLOAD_PATH\ = \"$UPLOADS\">> .env.stage'
+  - 'echo \APIOPS_MODEL_URL\ = \"$PURL\" >> .env.stage'
+  - 'echo \REDIRECT_URI\ = \"$PRURL\" >> .env.stage'
+  - 'echo \EZAPI_BUCKET\ = \"$BUCKET\" >> .env.stage'
+  - 'echo \DUMP_PATH\ = \"$DUMPS\" >> .env.stage'
+  - 'echo \MONGO_CONNECTION\ = \"$PMCONNECTION\" >> .env.stage'
+  - 'echo \CLIENT_ID\ = \"$PCLIENTID\" >> .env.stage'
+  - 'echo \CLIENT_SECRET\ = \"$PCLIENTSECRET\" >> .env.stage'
+  - 'echo \MAILGUN_DOMAIN\ = \"$TMAILGUN_DOMAIN\"  >> .env.stage'
+  - 'echo \MAILGUN_API_KEY\ = \"$TMAILGUN_API_KEY\" >> .env.stage'
+  - 'echo \GOOGLE_APPLICATION_CREDENTIALS\ = \"$GOOGLE_APPLICATION_CREDENTIALS\" >> .env.stage'
+  - 'echo \STRIPE_SECRET_KEY\ = \"$STRIPE_SECRET_KEY\" >> .env.stage'
+  - 'echo \AI_SERVER_URL\ = \"$DEMO_AI_SERVER_URL\" >> .env.stage'
+  - 'echo \STRIPE_LIVE_SECRET_KEY\ = \"$STRIPE_LIVE_SECRET_KEY\" >> .env.stage'
+  - 'echo \STRIPE_PAYMENT_WEBHOOK\ = \"$STAGE_STRIPE_PAYMENT_WEBHOOK\" >> .env.stage'
+  - 'echo \FREEPROJECTS_LIMIT\ = \"$T_FREE_PROJECTS\" >> .env.stage'
+  - 'echo \MEMBERS_LIMIT\ = \"$T_DEFAULT_MEMBERSLIMIT\" >> .env.stage'
+  - 'echo \PUBLISH_LIMIT\ = \"$T_DEFAULT_PUBLISHLIMIT\" >> .env.stage'
+  - 'echo \SHAREDINBOX_EMAILID\ = \"$SHAREDINBOX_EMAILID\" >> .env.stage'
+  - 'echo \SHAREDINBOX_PASSWORD\ = \"$SHAREDINBOX_PASSWORD\" >> .env.stage'
+  - 'echo \O365_SMTP_SERVER\ = \"$O365_SMTP_SERVER\" >> .env.stage'
+  - 'echo \O365_SMTP_PORT\ = \"$O365_SMTP_PORT\" >> .env.stage'
+  - 'echo \DEPLOYMENT_ENV\ = \"$DEPLOYMENT_ENV_LOWER\" >> .env.stage'
+  - 'echo \DATA_GENERATION_URL\ = \"$DEMO_DATA_GEN_URL\" >> .env.stage'
+  - 'echo \WORKOS_API_KEY\ = \"$CNKTO_WORKOS_API_KEY\" >> .env.stage'
+  - 'echo \WORKOS_CLIENT_ID\ = \"$CNKTO_WORKOS_CLIENT_ID\" >> .env.stage'
+  - 'echo \WORKOS_REDIRECT_URI\ = \"$CNKTO_STAGE_WORKOS_REDIRECT_URI\" >> .env.stage'
+  - 'echo \ORGANIZATION_ID\ = \"$CNKTO_ORGANIZATION_ID\" >> .env.stage'
+  - 'echo \CODE_GEN_SERVER_URL\ = \"$STAGE_CODE_GEN_SERVER_URL\" >> .env.stage'
+  - 'echo \AES_ENCRYPTION_KEY\ = \"$LOWER_AES_ENCRYPTION_KEY\" >> .env.stage'
+  - 'echo \GITHUB_OAUTH_CLIENT_ID\ = \"$TEST_GITHUB_OAUTH_CLIENT_ID\" >> .env.stage'
+  - 'echo \GITHUB_OAUTH_CLIENT_SECRET\ = \"$TEST_GITHUB_OAUTH_CLIENT_SECRET\" >> .env.stage'
+  - 'echo \DIRECTORY_LOCATION\ = \"$TEST_GEN_DIRECTORY_LOCATION\" >> .env.stage'
+  - 'echo \SOCKET_PORT\ = \"$ALL_SOCKET_PORT\" >> .env.stage'
+  - 'echo \OPENAI_API_KEY\ = \"$STAGE_OPENAI_API_KEY\" >> .env.stage'
+  - "echo } >> env.stage"
+  - cat .env.stage
+include:
+  project: 'ezapi_poc/infra_poc'
+  file: 
+    - 'nodeci-test.yml'
+    - 'deploy-node-test1.yaml'
+    - 'deploy-node-demo1.yaml'
+    - 'deploy-node-instance1.yaml'
+    - 'deploy-node-test1_node.yaml'
+stages:
+  - build
+  - deploy-test1
+  - deploy-test1_node
+  - deploy-instance1
+  - deploy-demo1
+build:
+  stage: build 
+  extends: .build
+
+job-1:
+  stage: deploy-test1
+  image: alpine  
+  extends: .deploy-test1
+  needs:
+    - build
+  only: 
+    - test
+#job-2:    
+#  stage: deploy-test1_node
+#  image: alpine  
+#  extends: .deploy-test1_node
+#  needs:
+#    - build 
+#  only: 
+#    - test    
+deploy-instance1:
+  stage: deploy-instance1
+  image: alpine  
+  extends: .deploy-instance1
+  only: 
+    - master    
+deploy-demo1:  
+  stage: deploy-demo1
+  image: alpine  
+  extends: .deploy-demo1
+  only: 
+    - stage
+
+
+  
